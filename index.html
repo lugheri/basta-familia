@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta Basta Família</title>
+<meta name="claude:search" content="Apresentação em slides que propõe o nome Basta Família para um app brasileiro de controle parental e segurança familiar. Mostra o argumento do nome, dados de mercado, pilares do produto, mockups de celular do app dos pais e do app do filho, comparativo com concorrentes, roadmap, planos e próximos passos. Visual colorido em coral, amarelo e menta, navegação lateral por slides como um pitch deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion: pitch interno, caloroso e familiar, mas objetivo
+   IDEA um deck de lançamento de app, em que cada slide mostra o produto funcionando
+   PICTURE mockups de celular realistas com telas do app dos pais e do filho
+   COLOUR paleta PROVISÓRIA: coral dominante, tinta escura, amarelo sol e menta de apoio
+   TYPE Nunito 900 (títulos arredondados) + Nunito Sans (texto)
+   LAYOUT slides de largura total com rolagem lateral; título e argumento à esquerda, mockups à direita; empilha abaixo de 860px */
+:root{color-scheme:light;
+/* Identidade provisória: troque estes valores pelas cores do Basta */
+--coral:#ff5a43;--coral-d:#d93a25;--coral-t:#ffe9e4;--sun:#ffc93c;--mint:#c8f0e2;--teal:#0d7f70;--ink:#1d1b2e;--ink2:#4a4760;--line:#e6e2ea;--white:#fff;--dark:#1d1b2e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--white);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,88px)}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h3{font-size:20px;font-weight:800}
+p{margin:0;max-width:62ch}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(28px,4vw,56px) max(5vw,16px) 96px;display:grid}
+.w{max-width:1180px;width:100%;margin:auto;display:grid;gap:28px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:19px;color:var(--ink2)}
+.on-dark{background:var(--dark);color:#fff}.on-dark .lead{color:#d9d6e6}
+.on-coral{background:var(--coral)}
+.on-soft{background:var(--coral-t)}
+.on-mint{background:var(--mint)}
+.on-sun{background:var(--sun)}
+.small{font-size:13px;color:var(--ink2)}
+.on-dark .small{color:#bdb9cf}
+.logo{display:flex;align-items:center;gap:12px;font:900 26px/1 Nunito,sans-serif;letter-spacing:-.02em}
+.mk{width:46px;height:46px;border-radius:15px;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-size:28px}
+.logo b{font-weight:900}.logo span{font-weight:600}
+.phones{display:flex;gap:clamp(14px,2.4vw,28px);justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.ph{width:248px;height:520px;border-radius:38px;border:9px solid var(--ink);background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgba(29,27,46,.55);font-size:13px;color:var(--ink);position:relative}
+.ph.tilt{transform:rotate(-3deg)}.ph.drop{margin-top:48px;transform:rotate(3deg)}
+.sb{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:12px;font-weight:700}
+.sb i{width:56px;height:16px;border-radius:9px;background:var(--ink);display:block}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px;font:900 17px Nunito,sans-serif}
+.bar .bell{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);position:relative}
+.bar .bell::after{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.body{flex:1;padding:0 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.card{border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:6px}
+.who{display:flex;gap:10px;align-items:center}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font:900 15px Nunito,sans-serif;color:#fff}
+.av.l{background:var(--teal)}.av.b{background:var(--coral)}
+.who strong{display:block;font-size:14px}.who em{font-style:normal;font-size:12px;color:var(--ink2)}
+.kv{display:flex;justify-content:space-between;font-size:12.5px}
+.kv span:last-child{font-weight:700;white-space:nowrap}
+.warn{color:var(--coral-d)}
+.acts{display:flex;gap:6px}
+.pill{flex:1;text-align:center;border:1.5px solid var(--ink);border-radius:999px;padding:4px 0;font-size:12px;font-weight:700}
+.pill.hot{background:var(--ink);color:#fff}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:10px 4px 16px;font-size:11.5px;color:var(--ink2)}
+.tabs .on{color:var(--ink);font-weight:800;border-bottom:3px solid var(--coral)}
+.map{height:150px;border-radius:16px;position:relative;overflow:hidden;background:#eef3ef;background-image:linear-gradient(90deg,transparent 46%,#fff 46%,#fff 52%,transparent 52%),linear-gradient(0deg,transparent 58%,#fff 58%,#fff 63%,transparent 63%),linear-gradient(30deg,transparent 70%,#fff 70%,#fff 74%,transparent 74%)}
+.fence{position:absolute;border-radius:50%;border:2px solid var(--teal);background:rgba(13,127,112,.14)}
+.fence.c{border-color:var(--coral);background:rgba(255,90,67,.16)}
+.pin{position:absolute;width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.tag{position:absolute;font-size:11px;font-weight:800;background:#fff;border-radius:8px;padding:1px 6px}
+.meter{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--teal)}
+.meter i.hi{background:var(--coral)}
+.list{display:grid}
+.list div{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.list div::after{content:"›";color:var(--ink2);font-weight:800}
+.big{border-radius:999px;text-align:center;padding:11px;font:900 15px Nunito,sans-serif}
+.big.ink{background:var(--ink);color:#fff}.big.coral{background:var(--coral);color:var(--ink)}.big.line{border:2px solid currentColor}
+.sos{width:132px;height:132px;border-radius:50%;margin:6px auto 0;background:var(--coral);display:grid;place-items:center;font:900 34px Nunito,sans-serif;box-shadow:0 0 0 12px var(--coral-t),0 0 0 24px #fff5f2}
+.qr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qr span{border:1.5px solid var(--ink);border-radius:999px;text-align:center;padding:6px 0;font-weight:700;font-size:12.5px}
+.lock{flex:1;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 18px;gap:12px}
+.padlock{width:54px;height:44px;border-radius:10px;background:var(--sun);position:relative;margin-top:22px}
+.padlock::before{content:"";position:absolute;left:11px;top:-24px;width:32px;height:30px;border:6px solid var(--sun);border-bottom:0;border-radius:18px 18px 0 0}
+.msg{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;font-size:13px;text-align:left;width:100%}
+.call{flex:1;background:linear-gradient(170deg,#3b3654,#1d1b2e);color:#fff;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:20px 16px}
+.face{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:#e9a183;box-shadow:0 130px 0 40px #ff8a6e}
+.pip{position:absolute;right:14px;top:56px;width:64px;height:92px;border-radius:12px;background:linear-gradient(170deg,#c8f0e2,#0d7f70);border:2px solid #fff}
+.ctrls{display:flex;justify-content:center;gap:14px;position:relative}
+.ctrls i{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
+.ctrls i.end{background:var(--coral)}
+.alert{background:var(--coral);padding:14px 16px;display:grid;gap:4px}
+.alert strong{font:900 20px Nunito,sans-serif}
+.wave{display:flex;gap:3px;align-items:center;height:26px}
+.wave i{width:4px;border-radius:2px;background:var(--ink);display:block}
+.ages{display:grid;gap:14px}
+.agebar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.agebar span{height:44px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--mint)}
+.agebar span.t{background:var(--sun)}
+.brk{border-radius:12px;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brk.k{width:58.3%;background:var(--coral-t);color:var(--coral-d)}
+.brk.f{width:100%;background:var(--ink);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:18px}
+.stat b{display:block;font:900 clamp(48px,6vw,72px)/1 Nunito,sans-serif;color:var(--sun)}
+.rank{display:grid;gap:8px}
+.rank div{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px}
+.rank b{font:900 22px Nunito,sans-serif;color:var(--sun)}
+.rank em{font-style:normal;font-size:13px;color:#bdb9cf;white-space:nowrap}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pl{border-radius:22px;padding:22px 20px;display:grid;gap:10px;align-content:start}
+.pl ul{margin:0;padding-left:18px;font-size:15px}
+.pl:nth-child(1){background:var(--mint)}.pl:nth-child(2){background:var(--coral-t)}.pl:nth-child(3){background:#fff3cf}.pl:nth-child(4){background:var(--ink);color:#fff}
+.notes{display:grid;gap:14px}
+.notes div{border-left:4px solid var(--coral);padding-left:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:800;font-size:14px}
+td.y{color:var(--teal);font-weight:900}td.n{color:#b3afc2}
+th.me,td.me{background:var(--coral-t)}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ph3{border-radius:22px;padding:22px;display:grid;gap:10px;align-content:start;border:2px solid var(--ink)}
+.ph3:first-child{background:var(--coral);border-color:var(--coral)}
+.ph3 ul{margin:0;padding-left:18px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{background:#fff;border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start}
+.plan.star{background:var(--ink);color:#fff}
+.price{font:900 40px/1 Nunito,sans-serif;white-space:nowrap}
+.price small{font-size:16px;font-weight:700}
+.plan ul{margin:0;padding-left:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:st}
+.steps div{background:rgba(255,255,255,.55);border-radius:18px;padding:18px;display:grid;gap:6px}
+.ask{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;gap:10px}
+.ask p{font-size:clamp(20px,2.4vw,28px);font-family:Nunito,sans-serif;font-weight:800;line-height:1.2}
+.ctl{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--white);border:1.5px solid var(--ink);border-radius:999px;padding:5px;box-shadow:0 10px 24px -16px rgba(29,27,46,.6)}
+.ctl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:900 18px Nunito,sans-serif;cursor:pointer}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ctl span{font-weight:800;min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.split,.phase,.plans{grid-template-columns:minmax(0,1fr)}.pillars,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ph.drop{margin-top:0}}
+@media(max-width:520px){.pillars,.steps{grid-template-columns:minmax(0,1fr)}.ph{width:228px;height:480px}.ph.tilt,.ph.drop{transform:none}.agebar span{height:36px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="0" aria-label="Slides da proposta Basta Família">
+
+<section class="s on-coral" aria-label="Capa">
+<div class="w split">
+<div style="display:grid;gap:22px">
+<div class="logo"><div class="mk">b</div><b>basta</b><span>família</span></div>
+<h1>Basta Família</h1>
+<p class="lead" style="color:var(--ink);font-size:21px">Proposta de nome e produto para o app de controle parental e segurança do Basta: um app para a família inteira, da criança de 6 anos ao adolescente de 17.</p>
+<p class="small" style="color:var(--ink)">Identidade visual provisória · dezembro de 2026 · nome de trabalho atual: BastaKids · nomes e dados nas telas são fictícios</p>
+</div>
+<div class="phones">
+<div class="ph tilt">
+<div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar"><span>basta família</span><span class="bell"></span></div>
+<div class="body">
+<div class="card"><div class="who"><div class="av l">L</div><div><strong>Lucas, 10</strong><em>Escola · há 2 min</em></div></div>
+<div class="kv"><span>Tela hoje</span><span>2h10 de 3h</span></div><div class="meter"><i style="width:72%"></i></div>
+<div class="acts"><span class="pill">Ligar</span><span class="pill hot">Bloquear</span><span class="pill">Alerta</span></div></div>
+<div class="card"><div class="who"><div class="av b">B</div><div><strong>Bia, 15</strong><em>Casa · agora</em></div></div>
+<div class="kv"><span>Bateria</span><span class="warn">22%</span></div><div class="kv"><span>Em uso</span><span>TikTok</span></div>
+<div class="acts"><span class="pill">Ligar</span><span class="pill hot">Bloquear</span><span class="pill">Alerta</span></div></div>
+</div>
+<div class="tabs"><span class="on">Início</span><span>Mapa</span><span>Conversas</span><span>Ajustes</span></div>
+</div>
+<div class="ph drop">
+<div class="sb"><span>9:41</span><i></i><span>64%</span></div>
+<div class="body" style="padding-top:14px;gap:12px">
+<div style="font:900 22px Nunito,sans-serif">Oi, Bia</div>
+<div class="kv"><span>Tempo livre hoje</span><span>50 min</span></div>
+<div class="sos">SOS</div>
+<p class="small" style="text-align:center">Segure 3 s para pedir ajuda</p>
+<div class="qr"><span>Cheguei</span><span>Estou bem</span><span>Me busca</span><span>Conversas</span></div>
+</div>
+<div class="tabs"><span class="on">Início</span><span>Meu tempo</span><span>Conversas</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="s" aria-label="Por que mudar o nome">
+<div class="w split">
+<div style="display:grid;gap:18px">
+<h2>"Kids" fala com metade do público; "Família" fala com todo ele</h2>
+<p class="lead">O produto atende dos 6 aos 17 anos. Quem escolhe e paga é o responsável, e o adolescente não quer um app "de criança" no próprio celular.</p>
+<div class="notes">
+<div><h3>Quem compra é a família</h3><p>Pais e responsáveis decidem e assinam. O nome deve falar com eles.</p></div>
+<div><h3>Adolescente rejeita "kids"</h3><p>De 13 a 17 anos, um app com cara infantil vira motivo de vergonha e de tentativa de desinstalar.</p></div>
+<div><h3>Cresce junto com o filho</h3><p>O mesmo app acompanha a família por mais de 10 anos, com regras que afrouxam conforme a idade.</p></div>
+</div>
+</div>
+<div class="ages">
+<p class="small">Idade do filho atendido pelo app</p>
+<div class="agebar"><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span class="t">13</span><span class="t">14</span><span class="t">15</span><span class="t">16</span><span class="t">17</span></div>
+<div class="brk k"><span>"Kids"</span><span>6 a 12 anos</span></div>
+<div class="brk f"><span>"Família"</span><span>6 a 17 anos + responsáveis</span></div>
+<p class="small">No celular do filho, o app mostra só o símbolo e um nome neutro, sem "criança" ou "kids".</p>
+</div>
+</div>
+</section>
+
+<section class="s on-dark" aria-label="Mercado">
+<div class="w split">
+<div style="display:grid;gap:22px">
+<h2>O Brasil compra controle parental, mas só de marcas estrangeiras</h2>
+<p class="lead">O Brasil é o 2º maior país do AirDroid Parental Control, atrás só da Índia. Entre os líderes da categoria no país, nenhum é brasileiro.</p>
+<div class="stats">
+<div class="stat"><b>2º</b>país do AirDroid Parental Control</div>
+<div class="stat"><b>0</b>marcas brasileiras entre os líderes</div>
+</div>
+<p class="small">Fonte: Sensor Tower, consulta de 9 dez. 2026, estimativas da conta gratuita.</p>
+</div>
+<div style="display:grid;gap:12px">
+<h3>Mais faturam em Parenting no Brasil (Google Play)</h3>
+<div class="rank">
+<div><b>1</b><span>Find my Kids</span><em>localização, som ambiente</em></div>
+<div><b>2</b><span>AirDroid Parental Control</span><em>tela ao vivo, bloqueio</em></div>
+<div><b>3</b><span>Kids360</span><em>tempo de tela, tarefas</em></div>
+<div><b>6</b><span>Qustodio</span><em>filtro web, relatórios</em></div>
+<div><b>8</b><span>FlashGet Kids</span><em>tela e câmera</em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="s" aria-label="Pilares do produto">
+<div class="w">
+<h2>Quatro pilares, um app para a família toda</h2>
+<p class="lead">O MVP junta o que os líderes vendem separado e acrescenta o que nenhum oferece bem no Brasil.</p>
+<div class="pillars">
+<div class="pl"><h3>Saber onde estão</h3><ul><li>Localização em tempo real</li><li>Cercas de casa e escola</li><li>Botão SOS com áudio</li><li>Alerta alto no silencioso</li></ul></div>
+<div class="pl"><h3>Falar a qualquer hora</h3><ul><li>Chamada de vídeo e de áudio</li><li>Chat da família</li><li>Respostas rápidas do filho</li></ul></div>
+<div class="pl"><h3>Equilibrar o tempo de tela</h3><ul><li>Limites por app e por dia</li><li>Horários de escola e sono</li><li>Bloqueio com timer</li><li>Pedido de mais tempo</li></ul></div>
+<div class="pl"><h3>Feito para o Brasil</h3><ul><li>Pix, em validação</li><li>Consentimento conforme LGPD</li><li>Dados no Brasil</li><li>Suporte em português</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="s on-soft" aria-label="App dos responsáveis">
+<div class="w split">
+<div style="display:grid;gap:18px">
+<h2>Para os responsáveis: tudo de cada filho a um toque</h2>
+<p class="lead">O perfil reúne o dia do filho. As ações urgentes ficam sempre visíveis: ligar, bloquear e tocar alerta.</p>
+<div class="notes">
+<div><h3>Perfil do filho</h3><p>Onde está, quanto usou o celular hoje e atalhos para regras e aparelho.</p></div>
+<div><h3>Mapa e cercas</h3><p>Aviso automático quando o filho chega ou sai de casa e da escola.</p></div>
+</div>
+</div>
+<div class="phones">
+<div class="ph">
+<div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar"><span>‹ Lucas</span><span></span></div>
+<div class="body">
+<div class="map" style="height:130px"><div class="fence" style="left:38%;top:22%;width:70px;height:70px"></div><div class="pin" style="left:49%;top:41%;background:var(--teal)"></div><span class="tag" style="left:8px;bottom:8px">Escola · desde 7h02</span></div>
+<div class="kv"><span><b>Hoje</b></span><span>2h10 de 3h</span></div><div class="meter"><i style="width:72%"></i></div>
+<div class="list"><div>Localização e cercas</div><div>Tempo de tela</div><div>Regras</div><div>Aparelho e bateria</div></div>
+<div class="big ink" style="margin-top:auto;margin-bottom:14px">Bloquear agora</div>
+</div>
+</div>
+<div class="ph">
+<div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar"><span>Mapa</span><span class="bell"></span></div>
+<div class="body">
+<div class="map" style="height:220px"><div class="fence" style="left:8%;top:12%;width:90px;height:90px"></div><div class="fence c" style="left:52%;top:46%;width:96px;height:96px"></div><div class="pin" style="left:22%;top:28%;background:var(--teal)"></div><div class="pin" style="left:68%;top:64%;background:var(--coral)"></div><span class="tag" style="left:10px;top:8px">Escola</span><span class="tag" style="right:10px;bottom:8px">Casa</span></div>
+<div class="card"><div class="kv"><span><b>Bia chegou em Casa</b></span><span>17h40</span></div><div class="kv"><span>Lucas está na Escola</span><span>7h02</span></div></div>
+<div class="card"><div class="kv"><span>Cercas ativas</span><span>2</span></div><div class="kv"><span>Avisar ao chegar e sair</span><span>Sim</span></div></div>
+</div>
+<div class="tabs"><span>Início</span><span class="on">Mapa</span><span>Conversas</span><span>Ajustes</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="s on-mint" aria-label="App do filho">
+<div class="w split">
+<div style="display:grid;gap:18px">
+<h2>Para o filho: regras claras, sem cara de vigilância</h2>
+<p class="lead">O filho vê o próprio tempo, pede mais quando precisa e sabe o que os responsáveis acompanham. Isso reduz conflito e atende às regras das lojas.</p>
+<div class="notes">
+<div><h3>Meu tempo</h3><p>Limite por app e botão para pedir mais tempo, que os pais aprovam pelo celular.</p></div>
+<div><h3>Pausa com explicação</h3><p>Quando o aparelho é bloqueado, o filho vê a mensagem dos pais e quando volta. Ligar para os pais e emergência continuam liberados.</p></div>
+</div>
+</div>
+<div class="phones">
+<div class="ph">
+<div class="sb"><span>16:20</span><i></i><span>64%</span></div>
+<div class="bar"><span>Meu tempo</span><span></span></div>
+<div class="body" style="gap:12px">
+<div class="kv"><span>WhatsApp</span><span>40 de 60 min</span></div><div class="meter"><i style="width:66%"></i></div>
+<div class="kv"><span>TikTok</span><span class="warn">55 de 60 min</span></div><div class="meter"><i class="hi" style="width:92%"></i></div>
+<div class="kv"><span>YouTube</span><span>30 de 45 min</span></div><div class="meter"><i style="width:66%"></i></div>
+<div class="kv"><span>Escola e estudos</span><span>sem limite</span></div><div class="meter"><i style="width:18%"></i></div>
+<div class="card" style="margin-top:6px"><b>Sono às 22h00</b><span class="small">Só chamadas da família funcionam</span></div>
+<div class="big coral" style="margin-top:auto;margin-bottom:14px">Pedir mais tempo</div>
+</div>
+</div>
+<div class="ph">
+<div class="sb" style="background:var(--ink);color:#fff"><span>19:05</span><i style="background:#fff"></i><span>61%</span></div>
+<div class="lock">
+<div class="padlock"></div>
+<div style="font:900 22px Nunito,sans-serif">Celular em pausa</div>
+<div class="msg"><b>Mensagem da mãe</b><br>Hora do dever de casa. Libero depois do jantar.</div>
+<div class="kv" style="width:100%"><span>Volta às</span><span>20h30</span></div>
+<div class="big coral" style="width:100%">Ligar para a mãe</div>
+<div class="big line" style="width:100%">Emergência</div>
+<span class="small" style="color:#bdb9cf">Liberados: Telefone, Basta Família, app da escola</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="s" aria-label="Chamadas e SOS">
+<div class="w split">
+<div style="display:grid;gap:18px">
+<h2>Chamada de vídeo e SOS: o que nenhum concorrente oferece junto</h2>
+<p class="lead">Nos sites dos líderes consultados, nenhum app traz chamada de vídeo entre pais e filho. O Basta Família toca como uma ligação comum, mesmo com o app fechado.</p>
+<div class="notes">
+<div><h3>Chamada de vídeo e áudio</h3><p>Pais e filho se falam pelo próprio app, sem depender de outra rede social.</p></div>
+<div><h3>SOS com localização e áudio</h3><p>O alerta abre por cima de qualquer tela dos pais, com 15 segundos de áudio e atalho para o 190.</p></div>
+</div>
+</div>
+<div class="phones">
+<div class="ph" style="border-color:var(--ink)">
+<div class="call">
+<div class="face"></div><div class="pip"></div>
+<div style="position:relative"><div style="font:900 20px Nunito,sans-serif">Bia</div><div class="small" style="color:#d9d6e6">Chamada de vídeo · 02:14</div></div>
+<div class="ctrls"><i></i><i></i><i class="end"></i></div>
+</div>
+</div>
+<div class="ph">
+<div class="sb"><span>18:32</span><i></i><span>87%</span></div>
+<div class="alert"><span class="small" style="color:var(--ink)">Agora</span><strong>SOS de Lucas</strong><span>Rua das Flores, perto da escola</span></div>
+<div class="body" style="padding-top:12px">
+<div class="map" style="height:120px"><div class="fence c" style="left:40%;top:18%;width:80px;height:80px"></div><div class="pin" style="left:52%;top:42%;background:var(--coral)"></div></div>
+<div class="card"><b>Áudio de 15 s recebido</b><div class="wave"><i style="height:8px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:24px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:8px"></i></div></div>
+<div class="big ink">Ligar para Lucas</div>
+<div class="big line" style="margin-bottom:14px">Ligar 190</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="s" aria-label="Comparativo">
+<div class="w">
+<h2>Onde o Basta Família se diferencia</h2>
+<p class="lead">Os básicos todos oferecem. Chamada de vídeo, Pix e foco no Brasil são o espaço livre.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Recurso</th><th class="me">Basta Família</th><th>Find my Kids</th><th>Kids360</th><th>AirDroid</th><th>Qustodio</th><th>Family Link</th></tr></thead>
+<tbody>
+<tr><td>Localização e cercas</td><td class="me y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td></tr>
+<tr><td>Limites e bloqueio de apps</td><td class="me y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td></tr>
+<tr><td>Chamada de vídeo pais e filho</td><td class="me y">Sim</td><td class="n">Não</td><td class="n">Não</td><td>Só voz</td><td class="n">Não</td><td class="n">Não</td></tr>
+<tr><td>Pagamento por Pix</td><td class="me y">Planejado</td><td class="n">Não</td><td class="n">Não</td><td class="n">Não</td><td class="n">Não</td><td>Grátis</td></tr>
+<tr><td>Bloqueio de bets para o Brasil</td><td class="me y">Sim</td><td class="n">Não</td><td class="n">Não</td><td class="n">Não</td><td class="n">Não</td><td class="n">Não</td></tr>
+<tr><td>Marca e suporte brasileiros</td><td class="me y">Sim</td><td class="n">Não</td><td class="n">Não</td><td class="n">Não</td><td class="n">Não</td><td class="n">Não</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Concorrentes segundo os sites oficiais consultados em dezembro de 2026. Pix depende de validação jurídica das regras de pagamento das lojas.</p>
+</div>
+</section>
+
+<section class="s on-soft" aria-label="Roadmap">
+<div class="w">
+<h2>Lançamento em três fases, começando pelo que mais vende</h2>
+<div class="phase">
+<div class="ph3"><h3>MVP · cerca de 6 meses</h3><p>Android e iPhone</p><ul><li>Localização, cercas e SOS</li><li>Chamadas de áudio e vídeo</li><li>Chat da família</li><li>Tempo de tela e limites</li><li>Bloqueio com timer</li><li>Pedido de mais tempo</li><li>Assinatura e LGPD</li></ul></div>
+<div class="ph3" style="background:#fff"><h3>Fase 2</h3><p>Proteção de conteúdo, foco no Android</p><ul><li>Filtro web e anti-bets</li><li>Alertas de risco com IA</li><li>Alerta de golpes</li><li>Modo escola</li><li>Tarefas com recompensa</li><li>Painel web</li></ul></div>
+<div class="ph3" style="background:#fff"><h3>Fase 3</h3><p>Recursos avançados, só Android</p><ul><li>Tela e câmera ao vivo, com aviso</li><li>Som ambiente em emergência</li><li>Proteção anti-burla</li><li>Relatório de direção para adolescentes</li><li>Escolas e operadoras</li></ul></div>
+</div>
+<p class="small">MVP estimado com equipe de 9 pessoas; estimativa de ordem de grandeza, a refinar após o design.</p>
+</div>
+</section>
+
+<section class="s on-sun" aria-label="Planos">
+<div class="w">
+<h2>Grátis para começar, assinatura para a família</h2>
+<div class="plans">
+<div class="plan"><h3>Grátis</h3><div class="price">R$ 0</div><ul><li>Localização atual</li><li>1 cerca e SOS</li><li>Chat da família</li><li>1 filho</li></ul></div>
+<div class="plan star"><h3>Família</h3><div class="price">R$ 19,90<small> /mês</small></div><p>ou R$ 149,90 por ano</p><ul><li>Todo o MVP</li><li>Chamadas de vídeo</li><li>Tempo de tela e bloqueio</li><li>Até 5 aparelhos</li></ul></div>
+<div class="plan"><h3>Família+</h3><div class="price">R$ 29,90<small> /mês</small></div><p>ou R$ 239,90 por ano</p><ul><li>Tudo do Família</li><li>Filtro web e anti-bets</li><li>Alertas de risco com IA</li><li>Até 10 aparelhos</li></ul></div>
+</div>
+<p class="small" style="color:var(--ink)">Preços propostos para validação. Referências: Qustodio R$ 84,95 a R$ 149,95 por ano; Find my Kids até US$ 49,99 por ano.</p>
+</div>
+</section>
+
+<section class="s on-coral" aria-label="Próximos passos">
+<div class="w">
+<div class="ask"><span class="small" style="color:#bdb9cf">Decisão pedida</span><p>Aprovar Basta Família como nome do app, para seguirmos com marca, lojas e identidade visual.</p></div>
+<div class="steps">
+<div><h3>1. Registro</h3><p>Checar a marca no INPI, o domínio e os nomes livres nas lojas.</p></div>
+<div><h3>2. Identidade</h3><p>Derivar a variante família da identidade do Basta: cores, ícones e logo.</p></div>
+<div><h3>3. Design</h3><p>Desenhar as 27 telas do MVP e testar com famílias.</p></div>
+<div><h3>4. MVP</h3><p>Desenvolver em cerca de 6 meses e abrir beta com 50 famílias.</p></div>
+</div>
+<div class="logo"><div class="mk">b</div><b>basta</b><span>família</span></div>
+</div>
+</section>
+
+</main>
+<nav class="ctl" aria-label="Navegação dos slides"><button id="prev" type="button" aria-label="Slide anterior">‹</button><span id="count">1 / 11</span><button id="next" type="button" aria-label="Próximo slide">›</button></nav>
+<script>
+{
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.s')],count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
+let cur=0;
+const show=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({block:'nearest',inline:'start'});};
+const sync=()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);count.textContent=(cur+1)+' / '+slides.length;prev.disabled=cur===0;next.disabled=cur===slides.length-1;};
+deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+prev.addEventListener('click',()=>show(cur-1));
+next.addEventListener('click',()=>show(cur+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1)}});
+const onResize=new ResizeObserver(()=>show(cur));onResize.observe(deck);
+sync();
+}
+</script>
+</body>
+</html>
