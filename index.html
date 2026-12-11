@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proposta Basta Família</title>
-<meta name="claude:search" content="Apresentação em slides que propõe o nome Basta Família para um app brasileiro de controle parental e segurança familiar. Mostra o argumento do nome, dados de mercado, pilares do produto, mockups de celular do app dos pais e do app do filho, comparativo com concorrentes, roadmap, planos e próximos passos. Visual colorido em coral, amarelo e menta, navegação lateral por slides como um pitch deck.">
+<meta name="claude:search" content="Apresentação em slides que propõe o nome Basta Família para um app brasileiro de controle parental e segurança familiar. Mostra o argumento do nome, dados de mercado, pilares do produto, mockups de celular do app dos pais e do app do filho, comparativo com concorrentes, roadmap, planos e próximos passos. Visual na identidade do Basta, laranja com amarelo e menta, navegação lateral por slides como um pitch deck.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 /* VOICE occasion: pitch interno, caloroso e familiar, mas objetivo
    IDEA um deck de lançamento de app, em que cada slide mostra o produto funcionando
    PICTURE mockups de celular realistas com telas do app dos pais e do filho
-   COLOUR paleta PROVISÓRIA: coral dominante, tinta escura, amarelo sol e menta de apoio
-   TYPE Nunito 900 (títulos arredondados) + Nunito Sans (texto)
+   COLOUR laranja Basta #FF5000 dominante, tinta escura, amarelo sol e menta de apoio
+   TYPE Montserrat 800 (próxima do logotipo) + Nunito Sans (texto)
    LAYOUT slides de largura total com rolagem lateral; título e argumento à esquerda, mockups à direita; empilha abaixo de 860px */
 :root{color-scheme:light;
-/* Identidade provisória: troque estes valores pelas cores do Basta */
---coral:#ff5a43;--coral-d:#d93a25;--coral-t:#ffe9e4;--sun:#ffc93c;--mint:#c8f0e2;--teal:#0d7f70;--ink:#1d1b2e;--ink2:#4a4760;--line:#e6e2ea;--white:#fff;--dark:#1d1b2e}
+/* Cores da marca Basta: laranja #FF5000 */
+--coral:#ff5000;--coral-d:#c23d00;--coral-t:#ffeadf;--sun:#ffc93c;--mint:#c8f0e2;--teal:#0d7f70;--ink:#1d1b2e;--ink2:#4a4760;--line:#e6e2ea;--white:#fff;--dark:#1d1b2e}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--white);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow:hidden}
-h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,7vw,88px)}
 h2{font-size:clamp(30px,4.2vw,50px)}
 h3{font-size:20px;font-weight:800}
@@ -38,21 +38,22 @@ p{margin:0;max-width:62ch}
 .on-sun{background:var(--sun)}
 .small{font-size:13px;color:var(--ink2)}
 .on-dark .small{color:#bdb9cf}
-.logo{display:flex;align-items:center;gap:12px;font:900 26px/1 Nunito,sans-serif;letter-spacing:-.02em}
-.mk{width:46px;height:46px;border-radius:15px;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-size:28px}
-.logo b{font-weight:900}.logo span{font-weight:600}
+.logo{display:flex;align-items:flex-end;gap:10px;font:700 26px/1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.logo img{height:53px;width:auto;display:block}
+.logo b{font-weight:800}.logo span{font-weight:600}
 .phones{display:flex;gap:clamp(14px,2.4vw,28px);justify-content:center;align-items:flex-start;flex-wrap:wrap}
 .ph{width:248px;height:520px;border-radius:38px;border:9px solid var(--ink);background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgba(29,27,46,.55);font-size:13px;color:var(--ink);position:relative}
 .ph.tilt{transform:rotate(-3deg)}.ph.drop{margin-top:48px;transform:rotate(3deg)}
 .sb{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:12px;font-weight:700}
 .sb i{width:56px;height:16px;border-radius:9px;background:var(--ink);display:block}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px;font:900 17px Nunito,sans-serif}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px;font:800 17px Montserrat,sans-serif}
+.appn{display:flex;align-items:center;gap:6px}.appn img{height:25px;width:auto}
 .bar .bell{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);position:relative}
 .bar .bell::after{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--coral)}
 .body{flex:1;padding:0 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .card{border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:6px}
 .who{display:flex;gap:10px;align-items:center}
-.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font:900 15px Nunito,sans-serif;color:#fff}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 15px Montserrat,sans-serif;color:#fff}
 .av.l{background:var(--teal)}.av.b{background:var(--coral)}
 .who strong{display:block;font-size:14px}.who em{font-style:normal;font-size:12px;color:var(--ink2)}
 .kv{display:flex;justify-content:space-between;font-size:12.5px}
@@ -65,7 +66,7 @@ p{margin:0;max-width:62ch}
 .tabs .on{color:var(--ink);font-weight:800;border-bottom:3px solid var(--coral)}
 .map{height:150px;border-radius:16px;position:relative;overflow:hidden;background:#eef3ef;background-image:linear-gradient(90deg,transparent 46%,#fff 46%,#fff 52%,transparent 52%),linear-gradient(0deg,transparent 58%,#fff 58%,#fff 63%,transparent 63%),linear-gradient(30deg,transparent 70%,#fff 70%,#fff 74%,transparent 74%)}
 .fence{position:absolute;border-radius:50%;border:2px solid var(--teal);background:rgba(13,127,112,.14)}
-.fence.c{border-color:var(--coral);background:rgba(255,90,67,.16)}
+.fence.c{border-color:var(--coral);background:rgba(255,80,0,.16)}
 .pin{position:absolute;width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
 .tag{position:absolute;font-size:11px;font-weight:800;background:#fff;border-radius:8px;padding:1px 6px}
 .meter{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
@@ -74,9 +75,9 @@ p{margin:0;max-width:62ch}
 .list{display:grid}
 .list div{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}
 .list div::after{content:"›";color:var(--ink2);font-weight:800}
-.big{border-radius:999px;text-align:center;padding:11px;font:900 15px Nunito,sans-serif}
+.big{border-radius:999px;text-align:center;padding:11px;font:800 15px Montserrat,sans-serif}
 .big.ink{background:var(--ink);color:#fff}.big.coral{background:var(--coral);color:var(--ink)}.big.line{border:2px solid currentColor}
-.sos{width:132px;height:132px;border-radius:50%;margin:6px auto 0;background:var(--coral);display:grid;place-items:center;font:900 34px Nunito,sans-serif;box-shadow:0 0 0 12px var(--coral-t),0 0 0 24px #fff5f2}
+.sos{width:132px;height:132px;border-radius:50%;margin:6px auto 0;background:var(--coral);display:grid;place-items:center;font:800 34px Montserrat,sans-serif;box-shadow:0 0 0 12px var(--coral-t),0 0 0 24px #fff5f2}
 .qr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .qr span{border:1.5px solid var(--ink);border-radius:999px;text-align:center;padding:6px 0;font-weight:700;font-size:12.5px}
 .lock{flex:1;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 18px;gap:12px}
@@ -90,7 +91,7 @@ p{margin:0;max-width:62ch}
 .ctrls i{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
 .ctrls i.end{background:var(--coral)}
 .alert{background:var(--coral);padding:14px 16px;display:grid;gap:4px}
-.alert strong{font:900 20px Nunito,sans-serif}
+.alert strong{font:800 20px Montserrat,sans-serif}
 .wave{display:flex;gap:3px;align-items:center;height:26px}
 .wave i{width:4px;border-radius:2px;background:var(--ink);display:block}
 .ages{display:grid;gap:14px}
@@ -101,10 +102,10 @@ p{margin:0;max-width:62ch}
 .brk.k{width:58.3%;background:var(--coral-t);color:var(--coral-d)}
 .brk.f{width:100%;background:var(--ink);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:18px}
-.stat b{display:block;font:900 clamp(48px,6vw,72px)/1 Nunito,sans-serif;color:var(--sun)}
+.stat b{display:block;font:800 clamp(48px,6vw,72px)/1 Montserrat,sans-serif;color:var(--sun)}
 .rank{display:grid;gap:8px}
 .rank div{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px}
-.rank b{font:900 22px Nunito,sans-serif;color:var(--sun)}
+.rank b{font:800 22px Montserrat,sans-serif;color:var(--sun)}
 .rank em{font-style:normal;font-size:13px;color:#bdb9cf;white-space:nowrap}
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .pl{border-radius:22px;padding:22px 20px;display:grid;gap:10px;align-content:start}
@@ -117,7 +118,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:center}
 th:first-child,td:first-child{text-align:left}
 th{font-weight:800;font-size:14px}
-td.y{color:var(--teal);font-weight:900}td.n{color:#b3afc2}
+td.y{color:var(--teal);font-weight:800}td.n{color:#b3afc2}
 th.me,td.me{background:var(--coral-t)}
 .phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ph3{border-radius:22px;padding:22px;display:grid;gap:10px;align-content:start;border:2px solid var(--ink)}
@@ -126,18 +127,18 @@ th.me,td.me{background:var(--coral-t)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .plan{background:#fff;border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start}
 .plan.star{background:var(--ink);color:#fff}
-.price{font:900 40px/1 Nunito,sans-serif;white-space:nowrap}
+.price{font:800 40px/1 Montserrat,sans-serif;white-space:nowrap}
 .price small{font-size:16px;font-weight:700}
 .plan ul{margin:0;padding-left:18px;font-size:15px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:st}
 .steps div{background:rgba(255,255,255,.55);border-radius:18px;padding:18px;display:grid;gap:6px}
 .ask{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;gap:10px}
-.ask p{font-size:clamp(20px,2.4vw,28px);font-family:Nunito,sans-serif;font-weight:800;line-height:1.2}
-.lk{justify-self:start;display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font:900 16px Nunito,sans-serif;border-radius:999px;padding:12px 20px}
+.ask p{font-size:clamp(20px,2.4vw,28px);font-family:Montserrat,sans-serif;font-weight:800;line-height:1.2}
+.lk{justify-self:start;display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font:800 16px Montserrat,sans-serif;border-radius:999px;padding:12px 20px}
 .lk:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .row2{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .ctl{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--white);border:1.5px solid var(--ink);border-radius:999px;padding:5px;box-shadow:0 10px 24px -16px rgba(29,27,46,.6)}
-.ctl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:900 18px Nunito,sans-serif;cursor:pointer}
+.ctl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:800 18px Montserrat,sans-serif;cursor:pointer}
 .ctl button:disabled{opacity:.3;cursor:default}
 .ctl button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .ctl span{font-weight:800;min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
@@ -149,19 +150,19 @@ th.me,td.me{background:var(--coral-t)}
 <body>
 <main class="deck" id="deck" tabindex="0" aria-label="Slides da proposta Basta Família">
 
-<section class="s on-coral" aria-label="Capa">
+<section class="s on-soft" aria-label="Capa">
 <div class="w split">
 <div style="display:grid;gap:22px">
-<div class="logo"><div class="mk">b</div><b>basta</b><span>família</span></div>
-<h1>Basta Família</h1>
+<div class="logo"><img src="assets/basta-logo.png" alt="Basta" width="159" height="53"><span>família</span></div>
+<h1 style="color:var(--coral-d)">Basta Família</h1>
 <p class="lead" style="color:var(--ink);font-size:21px">Proposta de nome e produto para o app de controle parental e segurança do Basta: um app para a família inteira, da criança de 6 anos ao adolescente de 17.</p>
-<p class="small" style="color:var(--ink)">Identidade visual provisória · dezembro de 2026 · nome de trabalho atual: BastaKids · nomes e dados nas telas são fictícios</p>
+<p class="small" style="color:var(--ink)">Identidade da marca Basta, variante família em estudo · dezembro de 2026 · nome de trabalho atual: BastaKids · nomes e dados nas telas são fictícios</p>
 <a class="lk" href="funcionalidades.html">Ver as 84 funcionalidades ›</a>
 </div>
 <div class="phones">
 <div class="ph tilt">
 <div class="sb"><span>9:41</span><i></i><span>87%</span></div>
-<div class="bar"><span>basta família</span><span class="bell"></span></div>
+<div class="bar"><span class="appn"><img src="assets/basta-mark.png" alt="" width="20" height="25">família</span><span class="bell"></span></div>
 <div class="body">
 <div class="card"><div class="who"><div class="av l">L</div><div><strong>Lucas, 10</strong><em>Escola · há 2 min</em></div></div>
 <div class="kv"><span>Tela hoje</span><span>2h10 de 3h</span></div><div class="meter"><i style="width:72%"></i></div>
@@ -175,7 +176,7 @@ th.me,td.me{background:var(--coral-t)}
 <div class="ph drop">
 <div class="sb"><span>9:41</span><i></i><span>64%</span></div>
 <div class="body" style="padding-top:14px;gap:12px">
-<div style="font:900 22px Nunito,sans-serif">Oi, Bia</div>
+<div style="font:800 22px Montserrat,sans-serif">Oi, Bia</div>
 <div class="kv"><span>Tempo livre hoje</span><span>50 min</span></div>
 <div class="sos">SOS</div>
 <p class="small" style="text-align:center">Segure 3 s para pedir ajuda</p>
@@ -307,7 +308,7 @@ th.me,td.me{background:var(--coral-t)}
 <div class="sb" style="background:var(--ink);color:#fff"><span>19:05</span><i style="background:#fff"></i><span>61%</span></div>
 <div class="lock">
 <div class="padlock"></div>
-<div style="font:900 22px Nunito,sans-serif">Celular em pausa</div>
+<div style="font:800 22px Montserrat,sans-serif">Celular em pausa</div>
 <div class="msg"><b>Mensagem da mãe</b><br>Hora do dever de casa. Libero depois do jantar.</div>
 <div class="kv" style="width:100%"><span>Volta às</span><span>20h30</span></div>
 <div class="big coral" style="width:100%">Ligar para a mãe</div>
@@ -333,7 +334,7 @@ th.me,td.me{background:var(--coral-t)}
 <div class="ph" style="border-color:var(--ink)">
 <div class="call">
 <div class="face"></div><div class="pip"></div>
-<div style="position:relative"><div style="font:900 20px Nunito,sans-serif">Bia</div><div class="small" style="color:#d9d6e6">Chamada de vídeo · 02:14</div></div>
+<div style="position:relative"><div style="font:800 20px Montserrat,sans-serif">Bia</div><div class="small" style="color:#d9d6e6">Chamada de vídeo · 02:14</div></div>
 <div class="ctrls"><i></i><i></i><i class="end"></i></div>
 </div>
 </div>
@@ -396,7 +397,7 @@ th.me,td.me{background:var(--coral-t)}
 </div>
 </section>
 
-<section class="s on-coral" aria-label="Próximos passos">
+<section class="s on-soft" aria-label="Próximos passos">
 <div class="w">
 <div class="ask"><span class="small" style="color:#bdb9cf">Decisão pedida</span><p>Aprovar Basta Família como nome do app, para seguirmos com marca, lojas e identidade visual.</p></div>
 <div class="steps">
@@ -405,7 +406,7 @@ th.me,td.me{background:var(--coral-t)}
 <div><h3>3. Design</h3><p>Desenhar as 27 telas do MVP e testar com famílias.</p></div>
 <div><h3>4. MVP</h3><p>Desenvolver em cerca de 6 meses e abrir beta com 50 famílias.</p></div>
 </div>
-<div class="row2"><div class="logo"><div class="mk">b</div><b>basta</b><span>família</span></div><a class="lk" href="funcionalidades.html">Ver todas as funcionalidades com telas ›</a></div>
+<div class="row2"><div class="logo"><img src="assets/basta-logo.png" alt="Basta" width="159" height="53"><span>família</span></div><a class="lk" href="funcionalidades.html">Ver todas as funcionalidades com telas ›</a></div>
 </div>
 </section>
 
