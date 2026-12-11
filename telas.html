@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telas do MVP BastaKids</title>
+<meta name="claude:search" content="As 29 telas do MVP do BastaKids desenhadas em celulares: configuração inicial com pareamento por QR code, modo responsável e modo filho, cada uma com as funcionalidades que entrega. Identidade visual do Basta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday: apresentação das telas do MVP para sócios e para quem vai programar
+   IDEA o mural de telas de um time de produto, na ordem em que o usuário passa por elas
+   PICTURE cada tela desenhada dentro de um celular, com código, nome e funcionalidades embaixo
+   COLOUR laranja Basta #FF5000, tinta escura, amarelo sol, menta
+   TYPE Montserrat 800 + Nunito Sans
+   LAYOUT faixa laranja clara com título; navegação fixa por etapa; grade de celulares por seção */
+:root{color-scheme:light;--coral:#ff5000;--coral-d:#c23d00;--coral-t:#ffeadf;--sun:#ffc93c;--sun-t:#fff3cf;--mint:#c8f0e2;--teal:#0d7f70;--ink:#1d1b2e;--ink2:#4a4760;--line:#e6e2ea;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px)}h2{font-size:clamp(26px,3.2vw,38px)}
+p{margin:0;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+.top{background:var(--coral-t)}
+.top .lead{font-size:19px}
+.logo{display:flex;align-items:flex-end;gap:8px;font:700 22px/1 Montserrat,sans-serif;text-decoration:none;color:var(--ink)}
+.logo img{height:44px;width:auto;display:block}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.back{font-weight:800;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px}
+.fg{background:rgba(255,255,255,.6);border-radius:16px;padding:12px 16px}
+.fg b{display:block;font:800 34px/1.1 Montserrat,sans-serif}
+.nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:10px max(5vw,16px)}
+.nav .in{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{font:800 14px Montserrat,sans-serif;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:7px 14px}
+.sec{border-bottom:1px solid var(--line)}
+.sec:nth-of-type(even){background:#fbf7f9}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.d-r{background:var(--coral)}.d-f{background:var(--teal)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 24px;margin-top:8px}
+.sc{margin:0;display:grid;gap:12px;justify-items:center;align-content:start}
+.sc figcaption{width:236px;display:grid;gap:4px;font-size:14px;color:var(--ink2)}
+.sc figcaption b{font:800 16px Montserrat,sans-serif;color:var(--ink);display:flex;gap:8px;align-items:center}
+.code{font:800 12px Montserrat,sans-serif;border-radius:999px;padding:3px 9px;color:#fff;background:var(--coral-d)}
+.code.f{background:var(--teal)}.code.g{background:var(--ink)}
+.step{font:800 12px Montserrat,sans-serif;color:var(--ink2)}
+/* celular */
+.ph{width:236px;height:488px;border-radius:36px;border:9px solid var(--ink);background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgba(29,27,46,.55);font-size:12.5px;line-height:1.4;color:var(--ink);position:relative}
+.ph.dk{background:var(--ink);color:#fff}.ph.co{background:var(--coral)}.ph.su{background:var(--sun)}
+.sb{display:flex;justify-content:space-between;padding:8px 16px 4px;font-size:11.5px;font-weight:700}
+.sb i{width:52px;height:15px;border-radius:9px;background:var(--ink);display:block}
+.ph.dk .sb i{background:#000}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 14px 8px;font:800 16px Montserrat,sans-serif}
+.bar small{font:700 12px "Nunito Sans",sans-serif;color:var(--ink2)}
+.bd{flex:1;padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.ctr{justify-content:center;text-align:center;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:grid;gap:4px;background:#fff;color:var(--ink)}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.kv span:last-child{font-weight:700;white-space:nowrap}
+.sm{font-size:11px;color:var(--ink2)}
+.ph.dk .sm,.ph.co .sm{color:inherit;opacity:.8}
+.btn{border-radius:999px;text-align:center;padding:9px;font:800 13px Montserrat,sans-serif}
+.btn.ink{background:var(--ink);color:#fff}.btn.co{background:var(--coral);color:var(--ink)}.btn.ln{border:2px solid currentColor}.btn.wh{background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pill{border:1.5px solid var(--ink);border-radius:999px;text-align:center;padding:4px 0;font-weight:700;font-size:11.5px}
+.pill.on{background:var(--ink);color:#fff}
+.fld{border:1.5px solid var(--line);border-radius:11px;padding:5px 10px;display:grid}
+.fld small{font-size:10.5px;color:var(--ink2)}
+.fld span{font-weight:700}
+.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.otp i{border:1.5px solid var(--ink);border-radius:8px;height:30px;display:grid;place-items:center;font:800 14px Montserrat,sans-serif;font-style:normal}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:11.5px}
+.chk::before{content:"✓";flex:none;width:16px;height:16px;border-radius:5px;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
+.li b{flex:1;font-weight:700}
+.ok{color:var(--teal);font-weight:800}.wait{color:var(--coral-d);font-weight:800}.no{color:var(--ink2)}
+.map{height:150px;border-radius:14px;position:relative;overflow:hidden;background:#eef3ef;background-image:linear-gradient(90deg,transparent 46%,#fff 46%,#fff 52%,transparent 52%),linear-gradient(0deg,transparent 58%,#fff 58%,#fff 63%,transparent 63%),linear-gradient(30deg,transparent 70%,#fff 70%,#fff 74%,transparent 74%);flex:none}
+.map.tall{height:200px}
+.fence{position:absolute;border-radius:50%;border:2px solid var(--teal);background:rgba(13,127,112,.14)}
+.fence.c{border-color:var(--coral);background:rgba(255,80,0,.16)}
+.pin{position:absolute;width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.mtag{position:absolute;font-size:10.5px;font-weight:800;background:#fff;border-radius:8px;padding:1px 6px;color:var(--ink)}
+.meter{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.meter i.hi{background:var(--coral)}
+.bub{max-width:82%;border-radius:14px;padding:6px 10px;font-size:12px}
+.bub.me{align-self:flex-end;background:var(--ink);color:#fff}
+.bub.ot{align-self:flex-start;background:var(--mint)}
+.bub.qr{align-self:flex-start;background:var(--sun-t);font-weight:700}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips span{border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+.chips span.on{background:var(--ink);color:#fff}
+.wk{display:flex;align-items:flex-end;gap:6px;height:74px}
+.wk div{flex:1;display:grid;gap:3px;justify-items:center;font-size:10px;color:var(--ink2)}
+.wk i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--teal)}
+.wk i.hi{background:var(--coral)}
+.app{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px}
+.ic{width:24px;height:24px;border-radius:7px;flex:none}
+.app b{flex:1;font-weight:700}
+.sw{width:34px;height:19px;border-radius:10px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sw.on{background:var(--teal)}.sw.on::after{left:17px}
+.opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:700;font-size:12.5px}
+.opt::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.opt.sel{border-color:var(--ink)}.opt.sel::before{background:var(--coral);box-shadow:inset 0 0 0 2px #fff}
+.al{border-radius:12px;padding:7px 10px;display:grid;gap:2px;font-size:11.5px}
+.al b{font-size:12px}
+.al.r{background:var(--coral-t)}.al.y{background:var(--sun-t)}.al.g{background:var(--mint)}.al.n{background:#f3f1f5}
+.av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 13px Montserrat,sans-serif;color:#fff;background:var(--teal)}
+.av.c{background:var(--coral)}.av.k{background:var(--ink)}.av.big{width:70px;height:70px;font-size:28px;margin:0 auto}
+.per{display:flex;align-items:center;gap:8px}
+.per div{flex:1;font-size:12px}.per div b{display:block;font-size:13px}
+.qr{width:128px;height:128px;margin:4px auto;border:7px solid #fff;outline:2px solid var(--ink);border-radius:6px;background-color:#fff;background-image:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 11px),repeating-linear-gradient(0deg,var(--ink) 0 5px,transparent 5px 13px);background-blend-mode:multiply}
+.cam{height:200px;border-radius:16px;background:#2b2940;display:grid;place-items:center;flex:none}
+.cam i{width:120px;height:120px;border:4px solid var(--sun);border-radius:14px;display:block}
+.nv{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:7px 4px 9px;font-size:10.5px;color:var(--ink2)}
+.nv b{color:var(--ink);border-bottom:3px solid var(--coral)}
+.sos{width:118px;height:118px;border-radius:50%;margin:4px auto;background:var(--coral);display:grid;place-items:center;font:800 32px Montserrat,sans-serif;box-shadow:0 0 0 10px var(--coral-t);flex:none}
+.big{font:800 28px/1.05 Montserrat,sans-serif}
+.huge{font:800 64px/1 Montserrat,sans-serif}
+.ctl{display:flex;justify-content:center;gap:12px}
+.ctl i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:block}
+.ctl i.end{background:var(--coral)}
+.self{position:absolute;right:20px;top:70px;width:58px;height:84px;border-radius:12px;background:#4a4760;border:2px solid #fff}
+.mark{height:44px;width:auto;margin:0 auto;display:block}
+.rng{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--coral) 40%,var(--line) 40%);position:relative}
+.rng::after{content:"";position:absolute;left:38%;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--coral)}
+.dots{display:flex;gap:5px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}.dots i.now{background:var(--coral)}
+.sh{border-top:2px solid var(--line);margin-top:auto;padding-top:8px;display:grid;gap:6px}
+.foot{background:var(--ink);color:#d9d6e6;font-size:14px}
+@media(max-width:560px){.wall{justify-items:center}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="in">
+<div class="row"><a class="logo" href="index.html"><img src="assets/basta-logo.png" alt="Basta" width="133" height="44"><span>kids</span></a><a class="back" href="index.html">‹ Voltar à apresentação</a></div>
+<h1>As telas do MVP do BastaKids</h1>
+<p class="lead">Um app só, que na primeira abertura vira modo responsável ou modo filho. Aqui estão as 29 telas do MVP na ordem em que cada pessoa passa por elas, com o que cada uma faz.</p>
+<div class="figs">
+<div class="fg"><b>29</b>telas</div>
+<div class="fg"><b>11</b>na configuração</div>
+<div class="fg"><b>12</b>no modo responsável</div>
+<div class="fg"><b>6</b>no modo filho</div>
+</div>
+<p style="font-size:14px">MVP em APK Android, sem lojas. Telas em rascunho de alta fidelidade; nomes e dados são fictícios.</p>
+</div>
+</header>
+
+<nav class="nav" aria-label="Seções"><div class="in">
+<a href="#config">1. Configuração inicial</a><a href="#resp">2. Modo responsável</a><a href="#filho">3. Modo filho</a>
+</div></nav>
+
+<main>
+<section class="band sec" id="config"><div class="in">
+<h2>1. Configuração inicial</h2>
+<p>Os dois caminhos começam na mesma tela. O responsável cria a conta no próprio celular e depois, com o celular do filho ao lado, lê o QR code para parear.</p>
+<div class="legend"><span><i class="dot d-r"></i>Celular do responsável</span><span><i class="dot d-f"></i>Celular do filho</span></div>
+<div class="wall">
+
+<figure class="sc" id="G01"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>80%</span></div>
+<div class="bd ctr" style="gap:12px">
+<img class="mark" src="assets/basta-mark.png" alt="" width="36" height="44">
+<div class="big" style="font-size:22px">Quem vai usar este celular?</div>
+<div class="card" style="text-align:left;border:2px solid var(--coral)"><b>Sou responsável</b><span class="sm">Acompanhar e proteger meus filhos</span></div>
+<div class="card" style="text-align:left;border:2px solid var(--teal)"><b>Este celular é do meu filho</b><span class="sm">Parear com a conta da família</span></div>
+<span class="sm">Não dá para trocar de modo depois sem um responsável.</span>
+</div></div>
+<figcaption><span class="step">Passo 1 · os dois celulares</span><b><span class="code g">G01</span>Escolha de modo</b>Define se o app vira modo responsável ou modo filho.</figcaption></figure>
+
+<figure class="sc" id="R01"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>80%</span></div>
+<div class="bar">Criar conta</div>
+<div class="bd">
+<div class="fld"><small>Nome</small><span>Ana Silva</span></div>
+<div class="fld"><small>E-mail</small><span>ana@email.com</span></div>
+<div class="fld"><small>Celular</small><span>(11) 98888-1234</span></div>
+<div class="fld"><small>Senha</small><span>••••••••</span></div>
+<span class="sm">Código enviado por SMS</span>
+<div class="otp"><i>4</i><i>8</i><i>2</i><i>9</i><i></i><i></i></div>
+<div class="btn co" style="margin-top:auto">Continuar</div>
+<span class="sm" style="text-align:center">Já tenho conta · Entrar</span>
+</div></div>
+<figcaption><span class="step">Passo 2 · celular do responsável</span><b><span class="code">R01</span>Cadastro e login</b>Nome, e-mail, celular confirmado por SMS e senha.</figcaption></figure>
+
+<figure class="sc" id="R02"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>80%</span></div>
+<div class="bar">Antes de começar</div>
+<div class="bd">
+<div class="card"><b>O que o app coleta do seu filho</b><span class="sm">Localização · tempo e lista de apps · mensagens do chat da família · bateria</span></div>
+<div class="card"><b>Para que serve</b><span class="sm">Só para mostrar a você e aplicar as regras. Não vendemos dados.</span></div>
+<span class="chk">Li e aceito os termos de uso e a política de privacidade</span>
+<span class="chk">Sou responsável legal pelos filhos que vou adicionar</span>
+<span class="chk">Autorizo o tratamento de dados dos menores (LGPD, art. 14)</span>
+<div class="btn co" style="margin-top:auto">Aceitar e continuar</div>
+</div></div>
+<figcaption><span class="step">Passo 3 · celular do responsável</span><b><span class="code">R02</span>Consentimento</b>Resumo do que é coletado e aceites separados, registrados com data e versão.</figcaption></figure>
+
+<figure class="sc" id="R03"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>80%</span></div>
+<div class="bar">Sua família</div>
+<div class="bd">
+<div class="opt sel">Criar uma família</div>
+<div class="fld"><small>Nome da família</small><span>Família Silva</span></div>
+<div class="opt">Tenho um convite</div>
+<div class="fld" style="opacity:.55"><small>Código do convite</small><span>B7K-29Q</span></div>
+<span class="sm">Depois você pode convidar outro responsável em Ajustes.</span>
+<div class="btn co" style="margin-top:auto">Continuar</div>
+</div></div>
+<figcaption><span class="step">Passo 4 · celular do responsável</span><b><span class="code">R03</span>Família</b>Cria a família ou entra numa existente com código de convite.</figcaption></figure>
+
+<figure class="sc" id="R04"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>80%</span></div>
+<div class="bar">Adicionar filho</div>
+<div class="bd">
+<div class="av big">L</div>
+<div class="fld"><small>Nome</small><span>Lucas</span></div>
+<div class="fld"><small>Data de nascimento</small><span>12/03/2016</span></div>
+<span class="sm">Perfil por idade</span>
+<div class="chips"><span>6–9</span><span class="on">10–12</span><span>13–15</span><span>16–17</span></div>
+<div class="card"><b>Regras sugeridas</b><span class="sm">3h de tela por dia · escola 7h–12h · sono 21h–7h</span></div>
+<div class="btn co" style="margin-top:auto">Salvar e parear celular</div>
+</div></div>
+<figcaption><span class="step">Passo 5 · celular do responsável</span><b><span class="code">R04</span>Adicionar filho</b>Nome, foto e nascimento; o perfil por idade já sugere regras.</figcaption></figure>
+
+<figure class="sc" id="F01"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>64%</span></div>
+<div class="bd ctr" style="gap:10px">
+<div class="big" style="font-size:20px">Pareie com sua família</div>
+<div class="qr"></div>
+<div><span class="sm">ou digite o código</span><div class="big" style="font-size:26px;letter-spacing:.08em">482 913</div></div>
+<div class="card" style="text-align:left"><span class="sm">No celular do responsável, abra o Basta e toque em <b>Parear celular</b>.</span></div>
+<span class="sm">Novo código em 9:41</span>
+</div></div>
+<figcaption><span class="step">Passo 6 · celular do filho</span><b><span class="code f">F01</span>QR de pareamento</b>QR code e código de 6 dígitos, válidos por 10 minutos.</figcaption></figure>
+
+<figure class="sc" id="R07"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>80%</span></div>
+<div class="bar">Parear celular</div>
+<div class="bd">
+<div class="cam"><i></i></div>
+<span class="sm" style="text-align:center">Aponte para o QR code no celular do filho</span>
+<div class="btn ln">Digitar código de 6 dígitos</div>
+<span class="sm">Este celular é de:</span>
+<div class="chips"><span class="on">Lucas</span><span>Bia</span><span>+ Novo filho</span></div>
+</div></div>
+<figcaption><span class="step">Passo 7 · celular do responsável</span><b><span class="code">R07</span>Parear celular</b>Lê o QR e escolhe de qual filho é o aparelho, ou cria o filho ali.</figcaption></figure>
+
+<figure class="sc" id="F02"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>64%</span></div>
+<div class="bd ctr" style="gap:12px">
+<div class="av big">L</div>
+<div class="big" style="font-size:21px">Este celular agora é do Lucas</div>
+<span class="sm">Família Silva · responsáveis: Ana e Carlos</span>
+<div class="btn co">Confirmar</div>
+<div class="btn ln">Não é o Lucas</div>
+</div></div>
+<figcaption><span class="step">Passo 8 · celular do filho</span><b><span class="code f">F02</span>Confirmação</b>Mostra para quem o celular foi pareado antes de seguir.</figcaption></figure>
+
+<figure class="sc" id="F03"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>64%</span></div>
+<div class="bar">Oi, Lucas!</div>
+<div class="bd">
+<span>Seus responsáveis vão poder ver:</span>
+<div class="li"><span class="ok">✓</span><b>Onde você está</b></div>
+<div class="li"><span class="ok">✓</span><b>Quanto tempo usa cada app</b></div>
+<div class="li"><span class="ok">✓</span><b>Apps instalados e removidos</b></div>
+<div class="li"><span class="ok">✓</span><b>Bateria do celular</b></div>
+<span>Eles <b>não</b> veem:</span>
+<div class="li"><span class="no">✕</span><b>Suas fotos e conversas em outros apps</b></div>
+<div class="btn co" style="margin-top:auto">Entendi</div>
+</div></div>
+<figcaption><span class="step">Passo 9 · celular do filho</span><b><span class="code f">F03</span>O que é acompanhado</b>Transparência para o filho sobre o que os responsáveis veem.</figcaption></figure>
+
+<figure class="sc" id="F04"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>64%</span></div>
+<div class="bd ctr" style="gap:12px">
+<span class="sm">Permissão 5 de 7</span>
+<div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i></div>
+<div class="sos" style="width:84px;height:84px;font-size:30px;background:var(--mint);box-shadow:0 0 0 8px #eaf8f2">♿</div>
+<div class="big" style="font-size:22px">Acessibilidade</div>
+<span>Permite mostrar a tela de bloqueio quando o tempo acabar.</span>
+<div class="btn co">Abrir configurações</div>
+<span class="sm">Depois é só voltar para cá.</span>
+</div></div>
+<figcaption><span class="step">Passo 10 · celular do filho</span><b><span class="code f">F04</span>Permissões guiadas</b>Uma permissão por vez: localização sempre, uso de apps, notificações, sobre outros apps, Acessibilidade, administrador do aparelho e bateria.</figcaption></figure>
+
+<figure class="sc" id="R08"><div class="ph"><div class="sb"><span>9:42</span><i></i><span>80%</span></div>
+<div class="bar">Configurando<small>Lucas</small></div>
+<div class="bd">
+<div class="meter"><i style="width:57%"></i></div>
+<span class="sm">4 de 7 permissões ligadas</span>
+<div class="li"><span class="ok">✓</span><b>Localização sempre</b></div>
+<div class="li"><span class="ok">✓</span><b>Uso de apps</b></div>
+<div class="li"><span class="ok">✓</span><b>Notificações</b></div>
+<div class="li"><span class="ok">✓</span><b>Sobre outros apps</b></div>
+<div class="li"><span class="wait">●</span><b>Acessibilidade</b><span class="sm">agora</span></div>
+<div class="li"><span class="no">○</span><b>Administrador</b></div>
+<div class="li"><span class="no">○</span><b>Bateria sem restrição</b></div>
+</div></div>
+<figcaption><span class="step">Passo 11 · celular do responsável</span><b><span class="code">R08</span>Progresso da configuração</b>Acompanha em tempo real cada permissão ligada no celular do filho.</figcaption></figure>
+
+</div></div></section>
+
+<section class="band sec" id="resp"><div class="in">
+<h2>2. Modo responsável</h2>
+<p>Quatro abas embaixo: Início, Mapa, Conversas e Ajustes. Do Perfil do filho saem tempo de tela, regras e bloqueio. Alertas ficam no sino do topo e o SOS abre por cima de qualquer tela.</p>
+<div class="wall">
+
+<figure class="sc" id="R05"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar"><span style="display:flex;align-items:center;gap:6px"><img src="assets/basta-mark.png" alt="" width="20" height="25" style="height:25px;width:auto">Família</span><span>🔔</span></div>
+<div class="bd">
+<div class="card"><div class="per"><span class="av">L</span><div><b>Lucas, 10</b>Escola · há 2 min</div></div>
+<div class="kv"><span>Tela hoje</span><span>2h10 de 3h</span></div><div class="meter"><i class="hi" style="width:72%"></i></div>
+<div class="three"><span class="pill">Ligar</span><span class="pill on">Bloquear</span><span class="pill">Alerta</span></div></div>
+<div class="card"><div class="per"><span class="av c">B</span><div><b>Bia, 15</b>Casa · agora</div></div>
+<div class="kv"><span>Bateria</span><span>22%</span></div><div class="kv"><span>Em uso</span><span>TikTok</span></div>
+<div class="three"><span class="pill">Ligar</span><span class="pill on">Bloquear</span><span class="pill">Alerta</span></div></div>
+</div>
+<div class="nv"><b>Início</b><span>Mapa</span><span>Conversas</span><span>Ajustes</span></div></div>
+<figcaption><b><span class="code">R05</span>Início</b>Um cartão por filho: onde está, bateria, tempo de tela, app em uso; ações Ligar, Bloquear e Tocar alerta.</figcaption></figure>
+
+<figure class="sc" id="R06"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar">‹ Lucas<small>Galaxy A15</small></div>
+<div class="bd">
+<div class="per"><span class="av big" style="width:48px;height:48px;font-size:20px;margin:0">L</span><div><b>Lucas, 10</b>Escola · desde 7:32</div></div>
+<div class="kv"><span>Tela hoje</span><span>2h10 de 3h</span></div><div class="meter"><i class="hi" style="width:72%"></i></div>
+<div class="kv"><span>Bateria</span><span>64%</span></div>
+<div class="li"><b>Mapa e histórico</b><span>›</span></div>
+<div class="li"><b>Tempo de tela</b><span>›</span></div>
+<div class="li"><b>Regras</b><span>›</span></div>
+<div class="li"><b>Aparelho</b><span>›</span></div>
+<div class="btn ink" style="margin-top:auto">Bloquear agora</div>
+</div>
+<div class="nv"><b>Início</b><span>Mapa</span><span>Conversas</span><span>Ajustes</span></div></div>
+<figcaption><b><span class="code">R06</span>Perfil do filho</b>Resumo do dia e atalhos para mapa, tempo de tela, regras e aparelho.</figcaption></figure>
+
+<figure class="sc" id="R09"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar">Mapa</div>
+<div class="bd">
+<div class="chips"><span class="on">Todos</span><span>Lucas</span><span>Bia</span></div>
+<div class="map tall"><div class="fence" style="left:6%;top:8%;width:80px;height:80px"></div><div class="fence c" style="left:54%;top:48%;width:86px;height:86px"></div><div class="pin" style="left:20%;top:24%;background:var(--teal)"></div><div class="pin" style="left:70%;top:64%;background:var(--coral)"></div><span class="mtag" style="left:8px;top:6px">Escola</span><span class="mtag" style="right:8px;bottom:6px">Casa</span></div>
+<div class="card"><div class="kv"><span><b>Lucas</b> · Escola</span><span>há 2 min</span></div><span class="sm">Hoje: Casa 7:10 → Escola 7:32</span></div>
+<div class="card"><div class="kv"><span><b>Bia</b> · Casa</span><span>agora</span></div></div>
+</div>
+<div class="nv"><span>Início</span><b>Mapa</b><span>Conversas</span><span>Ajustes</span></div></div>
+<figcaption><b><span class="code">R09</span>Mapa</b>Todos os filhos no mapa, cercas, histórico do dia e última atualização.</figcaption></figure>
+
+<figure class="sc" id="R10"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar">‹ Nova cerca</div>
+<div class="bd">
+<div class="map"><div class="fence c" style="left:30%;top:16%;width:100px;height:100px"></div><div class="pin" style="left:48%;top:44%;background:var(--coral)"></div></div>
+<div class="fld"><small>Nome</small><span>Escola</span></div>
+<div class="kv"><span>Raio</span><span>200 m</span></div><div class="rng"></div>
+<div class="app"><b>Avisar quando chegar</b><span class="sw on"></span></div>
+<div class="app"><b>Avisar quando sair</b><span class="sw on"></span></div>
+<div class="chips"><span class="on">Lucas</span><span class="on">Bia</span></div>
+<div class="btn co" style="margin-top:auto">Salvar cerca</div>
+</div></div>
+<figcaption><b><span class="code">R10</span>Cercas</b>Cria cerca no mapa com nome e raio; avisa na chegada e na saída.</figcaption></figure>
+
+<figure class="sc" id="R11"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar">‹ Tempo de tela<small>Lucas</small></div>
+<div class="bd">
+<div class="two"><span class="pill on">Hoje</span><span class="pill">Semana</span></div>
+<div class="big">2h10 <span class="sm">de 3h</span></div>
+<div class="wk"><div><i style="height:40px"></i>S</div><div><i style="height:52px"></i>T</div><div><i style="height:34px"></i>Q</div><div><i style="height:58px"></i>Q</div><div><i class="hi" style="height:64px"></i>S</div><div><i style="height:20px;opacity:.3"></i>S</div><div><i style="height:20px;opacity:.3"></i>D</div></div>
+<div class="al y"><b>Em uso agora: Roblox</b></div>
+<div class="app"><span class="ic" style="background:#ff4d4d"></span><b>YouTube</b><span>58 min</span></div>
+<div class="app"><span class="ic" style="background:#3b7bff"></span><b>Roblox</b><span>41 min</span></div>
+<div class="app"><span class="ic" style="background:#25d366"></span><b>WhatsApp</b><span>22 min</span></div>
+</div></div>
+<figcaption><b><span class="code">R11</span>Tempo de tela</b>Uso do dia e da semana, ranking de apps e app em uso agora.</figcaption></figure>
+
+<figure class="sc" id="R12"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar">‹ Regras<small>Lucas</small></div>
+<div class="bd">
+<div class="li"><b>Limite diário</b><span>3h ›</span></div>
+<div class="li"><b>YouTube</b><span>1h ›</span></div>
+<div class="li"><b>Roblox</b><span>1h ›</span></div>
+<div class="li"><b>Escola · seg a sex</b><span>7h–12h ›</span></div>
+<div class="li"><b>Sono · todos os dias</b><span>21h–7h ›</span></div>
+<span class="sm">Sempre liberados</span>
+<div class="chips"><span>Telefone</span><span>Basta</span><span>Classroom</span></div>
+<span class="sm">Bloqueados</span>
+<div class="chips"><span class="on">TikTok</span><span class="on">Free Fire</span></div>
+</div></div>
+<figcaption><b><span class="code">R12</span>Regras</b>Limite diário e por app, horários de escola e sono, apps sempre liberados e bloqueados.</figcaption></figure>
+
+<figure class="sc" id="R13"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar">‹ Bloquear<small>Lucas</small></div>
+<div class="bd">
+<div class="opt sel">Até eu liberar</div>
+<div class="opt">Por 30 minutos</div>
+<div class="opt">Por 1 hora</div>
+<div class="opt">Até as 19:00</div>
+<div class="fld"><small>Mensagem para o Lucas</small><span>Hora do dever de casa</span></div>
+<span class="sm">Telefone e emergência continuam liberados.</span>
+<div class="btn ink" style="margin-top:auto">Bloquear celular do Lucas</div>
+</div></div>
+<figcaption><b><span class="code">R13</span>Bloquear</b>Até liberar ou com timer, com mensagem para o filho; também desbloqueia.</figcaption></figure>
+
+<figure class="sc" id="R14"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar">Lucas<span style="font-size:14px">📞 🎥</span></div>
+<div class="bd" style="justify-content:flex-end">
+<div class="bub ot">Mãe, posso ir na casa do Pedro?</div>
+<div class="bub me">Pode, volta até as 18h</div>
+<div class="bub ot">🎤 Áudio · 0:12</div>
+<div class="bub qr">✓ Cheguei · Casa do Pedro</div>
+<div class="bub me">Ótimo! 😊</div>
+<div class="fld" style="border-radius:999px"><span class="sm">Mensagem…</span></div>
+</div>
+<div class="nv"><span>Início</span><span>Mapa</span><b>Conversas</b><span>Ajustes</span></div></div>
+<figcaption><b><span class="code">R14</span>Conversas</b>Chat por filho e da família com texto, áudio e foto; botões de chamada.</figcaption></figure>
+
+<figure class="sc" id="R15"><div class="ph dk"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="self"></div>
+<div class="bd ctr" style="gap:10px">
+<div class="av big c">L</div>
+<div class="big" style="font-size:22px">Lucas</div>
+<span class="sm">Chamada de vídeo · 02:14</span>
+<div style="flex:1"></div>
+<div class="ctl"><i></i><i></i><i></i><i class="end"></i></div>
+<div class="sm" style="display:flex;justify-content:center;gap:14px;font-size:10px"><span>mudo</span><span>câmera</span><span>som</span><span>encerrar</span></div>
+</div></div>
+<figcaption><b><span class="code">R15</span>Chamada</b>Áudio e vídeo, que toca no celular do filho mesmo com o app fechado.</figcaption></figure>
+
+<figure class="sc" id="R16"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar">Alertas</div>
+<div class="bd">
+<div class="al r"><b>Bia pediu mais 30 min de YouTube</b><span>"Falta terminar o vídeo da escola"</span><div class="two" style="margin-top:4px"><span class="pill on">Aprovar</span><span class="pill">Recusar</span></div></div>
+<div class="al y"><b>Lucas saiu da Escola</b><span>12:05</span></div>
+<div class="al g"><b>Lucas chegou em Casa</b><span>12:31</span></div>
+<div class="al n"><b>TikTok instalado · Bia</b><span>11:48</span></div>
+<div class="al y"><b>Bateria baixa · Lucas, 12%</b><span>10:20</span></div>
+<div class="al r"><b>Acessibilidade desligada · Bia</b><span>9:02</span></div>
+</div></div>
+<figcaption><b><span class="code">R16</span>Alertas</b>SOS, cercas, pedidos de tempo, apps novos, bateria e permissões desligadas.</figcaption></figure>
+
+<figure class="sc" id="R17"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>87%</span></div>
+<div class="bar">Ajustes</div>
+<div class="bd">
+<span class="sm">Responsáveis</span>
+<div class="per"><span class="av k">A</span><div><b>Ana (você)</b></div></div>
+<div class="per"><span class="av k">C</span><div><b>Carlos</b></div><span class="sm">+ Convidar</span></div>
+<span class="sm">Aparelhos</span>
+<div class="li"><b>Galaxy A15 · Lucas</b><span class="wait">Desvincular</span></div>
+<div class="li"><b>Moto G54 · Bia</b><span class="wait">Desvincular</span></div>
+<div class="li"><b>Parear novo celular</b><span>›</span></div>
+<div class="li"><b>Privacidade e dados</b><span>›</span></div>
+<div class="li"><b style="color:var(--coral-d)">Excluir conta</b></div>
+</div>
+<div class="nv"><span>Início</span><span>Mapa</span><span>Conversas</span><b>Ajustes</b></div></div>
+<figcaption><b><span class="code">R17</span>Ajustes</b>Responsáveis e convite, filhos, aparelhos e desvincular, privacidade, excluir conta.</figcaption></figure>
+
+<figure class="sc" id="R18"><div class="ph co"><div class="sb"><span>15:42</span><i></i><span>87%</span></div>
+<div class="bd" style="gap:9px">
+<div class="big" style="font-size:30px">SOS da Bia</div>
+<span>agora, 15:42 · Rua das Flores, 120</span>
+<div class="map"><div class="pin" style="left:46%;top:42%;background:var(--coral)"></div></div>
+<div class="card"><div class="kv"><span>▶ Áudio do momento</span><span>0:15</span></div><div class="meter"><i style="width:30%;background:var(--ink)"></i></div></div>
+<div class="btn ink" style="margin-top:auto">Ligar para a Bia</div>
+<div class="btn wh">Ligar 190</div>
+</div></div>
+<figcaption><b><span class="code">R18</span>SOS recebido</b>Tela cheia com mapa, áudio de 15 s e atalhos para ligar.</figcaption></figure>
+
+</div></div></section>
+
+<section class="band sec" id="filho"><div class="in">
+<h2>3. Modo filho</h2>
+<p>O filho usa quase só o Início, com o SOS no centro. A tela de bloqueio e o alerta alto abrem sozinhos quando um responsável manda o comando. Não há botão para sair do modo filho.</p>
+<div class="wall">
+
+<figure class="sc" id="F05"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>64%</span></div>
+<div class="bar">Oi, Lucas</div>
+<div class="bd">
+<div class="card"><div class="kv"><span>Tempo livre hoje</span><span>50 min</span></div><div class="meter"><i style="width:28%"></i></div></div>
+<div class="sos">SOS</div>
+<span class="sm" style="text-align:center">Segure 3 s para pedir ajuda</span>
+<div class="three"><span class="pill">Cheguei</span><span class="pill">Estou bem</span><span class="pill">Me busca</span></div>
+<div class="li"><b>Conversas</b><span class="code" style="background:var(--coral)">2</span></div>
+</div>
+<div class="nv"><b>Início</b><span>Meu tempo</span><span>Conversas</span></div></div>
+<figcaption><b><span class="code f">F05</span>Início do filho</b>SOS, respostas rápidas, tempo livre restante e atalho para conversas.</figcaption></figure>
+
+<figure class="sc" id="F06"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>64%</span></div>
+<div class="bar">Mãe<span style="font-size:14px">📞 🎥</span></div>
+<div class="bd" style="justify-content:flex-end">
+<div class="al g"><b>📞 Mãe está ligando…</b><div class="two" style="margin-top:4px"><span class="pill on">Atender</span><span class="pill">Recusar</span></div></div>
+<div class="bub me">Mãe, posso ir na casa do Pedro?</div>
+<div class="bub ot">Pode, volta até as 18h</div>
+<div class="chips"><span>Cheguei</span><span>Estou bem</span><span>Me busca</span></div>
+<div class="fld" style="border-radius:999px"><span class="sm">Mensagem…</span></div>
+</div>
+<div class="nv"><span>Início</span><span>Meu tempo</span><b>Conversas</b></div></div>
+<figcaption><b><span class="code f">F06</span>Conversas e chamada</b>Chat com os responsáveis; atende e faz chamadas de áudio e vídeo.</figcaption></figure>
+
+<figure class="sc" id="F07"><div class="ph"><div class="sb"><span>9:41</span><i></i><span>64%</span></div>
+<div class="bar">Meu tempo</div>
+<div class="bd">
+<div class="kv"><span>Usado hoje</span><span>2h10 de 3h</span></div><div class="meter"><i class="hi" style="width:72%"></i></div>
+<div class="app"><span class="ic" style="background:#ff4d4d"></span><b>YouTube</b><span class="wait">2 min</span></div>
+<div class="app"><span class="ic" style="background:#3b7bff"></span><b>Roblox</b><span>19 min</span></div>
+<div class="kv"><span>Sono</span><span>a partir das 21h</span></div>
+<div class="sh">
+<b>Pedir mais tempo</b>
+<div class="three"><span class="pill">15 min</span><span class="pill on">30 min</span><span class="pill">1 h</span></div>
+<div class="fld"><small>Motivo</small><span>Terminar o trabalho</span></div>
+<div class="btn co">Enviar pedido</div>
+</div>
+</div>
+<div class="nv"><span>Início</span><b>Meu tempo</b><span>Conversas</span></div></div>
+<figcaption><b><span class="code f">F07</span>Meu tempo</b>Tempo usado e restante por app, horários e pedido de mais tempo com motivo.</figcaption></figure>
+
+<figure class="sc" id="F08"><div class="ph dk"><div class="sb"><span>17:20</span><i></i><span>64%</span></div>
+<div class="bd ctr" style="gap:10px">
+<img class="mark" src="assets/basta-mark.png" alt="" width="36" height="44">
+<div class="big" style="font-size:22px">Celular bloqueado</div>
+<span>pela Mãe</span>
+<div class="card" style="background:rgba(255,255,255,.1);border-color:transparent;color:#fff"><b>"Hora do dever de casa"</b><span class="sm">Libera às 19:00</span></div>
+<div class="btn co">Ligar para a Mãe</div>
+<div class="btn ln">Emergência 190</div>
+<span class="sm">Liberados: Telefone · Basta · Classroom</span>
+</div></div>
+<figcaption><b><span class="code f">F08</span>Tela de bloqueio</b>Mensagem do responsável, hora de liberar, ligação e emergência sempre liberadas.</figcaption></figure>
+
+<figure class="sc" id="F09"><div class="ph co"><div class="sb"><span>15:42</span><i></i><span>64%</span></div>
+<div class="bd ctr" style="gap:10px">
+<span style="font-weight:800">Enviando SOS em</span>
+<div class="sos" style="background:#fff;color:var(--coral-d);box-shadow:0 0 0 10px rgba(255,255,255,.3);font-size:60px">3</div>
+<div class="btn wh">Cancelar</div>
+<div class="card" style="text-align:left"><div class="li" style="border:0;padding:2px 0"><span class="ok">✓</span><b>Localização enviada</b></div><div class="li" style="border:0;padding:2px 0"><span class="wait">●</span><b>Gravando áudio 0:08 / 0:15</b></div><div class="li" style="border:0;padding:2px 0"><span class="ok">✓</span><b>Responsáveis avisados</b></div></div>
+</div></div>
+<figcaption><b><span class="code f">F09</span>SOS ativo</b>3 segundos para cancelar; envia localização e 15 s de áudio.</figcaption></figure>
+
+<figure class="sc" id="F10"><div class="ph su"><div class="sb"><span>16:05</span><i></i><span>64%</span></div>
+<div class="bd ctr" style="gap:12px">
+<div class="huge">🔔</div>
+<div class="big" style="font-size:24px">A Mãe está te chamando</div>
+<span>Este alerta toca mesmo no silencioso.</span>
+<div class="btn ink">Estou bem</div>
+<div class="btn ln">Ligar para a Mãe</div>
+</div></div>
+<figcaption><b><span class="code f">F10</span>Alerta alto</b>Som alto em tela cheia, mesmo no silencioso, com resposta rápida.</figcaption></figure>
+
+</div></div></section>
+</main>
+
+<footer class="band foot"><div class="in"><p>BastaKids · MVP em APK Android · dezembro de 2026. Telas para discussão; o visual final sai do design.</p></div></footer>
+</body>
+</html>
